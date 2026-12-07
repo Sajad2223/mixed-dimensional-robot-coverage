@@ -1,0 +1,23 @@
+<mxfile host="app.diagrams.net" modified="2026-05-19T00:00:00.000Z" agent="Codex" version="24.7.8">
+  <diagram id="world-local-frames" name="World Local Frames">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="750" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="local" value="Local graph frame L&lt;br&gt;environment units&lt;br&gt;nodes and polygons built here" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" vertex="1" parent="1"><mxGeometry x="90" y="80" width="250" height="95" as="geometry"/></mxCell>
+        <mxCell id="scale" value="Scale transform&lt;br&gt;pW = 50 pL&lt;br&gt;metersPerUnit = 50" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" vertex="1" parent="1"><mxGeometry x="425" y="90" width="240" height="80" as="geometry"/></mxCell>
+        <mxCell id="world" value="World frame W&lt;br&gt;meters&lt;br&gt;plots and NMPC commands" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="750" y="80" width="250" height="95" as="geometry"/></mxCell>
+        <mxCell id="husky" value="Husky body heading&lt;br&gt;theta defines forward axis&lt;br&gt;input v along body x, omega yaw rate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1"><mxGeometry x="145" y="360" width="300" height="105" as="geometry"/></mxCell>
+        <mxCell id="uav" value="DJI T50 model&lt;br&gt;world-frame acceleration input&lt;br&gt;no attitude/body-frame dynamics in code" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1"><mxGeometry x="655" y="360" width="300" height="105" as="geometry"/></mxCell>
+        <mxCell id="axisLocalX" value="xL" style="endArrow=block;html=1;fontSize=12;" edge="1" parent="1"><mxGeometry x="0" y="0" width="50" height="50" relative="1" as="geometry"><mxPoint x="120" y="255" as="sourcePoint"/><mxPoint x="250" y="255" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="axisLocalY" value="yL" style="endArrow=block;html=1;fontSize=12;" edge="1" parent="1"><mxGeometry x="0" y="0" width="50" height="50" relative="1" as="geometry"><mxPoint x="120" y="255" as="sourcePoint"/><mxPoint x="120" y="125" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="axisWorldX" value="xW (m)" style="endArrow=block;html=1;fontSize=12;" edge="1" parent="1"><mxGeometry x="0" y="0" width="50" height="50" relative="1" as="geometry"><mxPoint x="780" y="255" as="sourcePoint"/><mxPoint x="945" y="255" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="axisWorldY" value="yW (m)" style="endArrow=block;html=1;fontSize=12;" edge="1" parent="1"><mxGeometry x="0" y="0" width="50" height="50" relative="1" as="geometry"><mxPoint x="780" y="255" as="sourcePoint"/><mxPoint x="780" y="125" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e1" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="local" target="scale"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="scale" target="world"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="world" target="husky"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="world" target="uav"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

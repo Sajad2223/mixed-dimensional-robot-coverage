@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "mixdim-coverage"
+version = "2.0.0"
+description = "Geodesic Voronoi coverage control for mixed-dimensional workspaces"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "shapely>=2.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mixdim_coverage*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

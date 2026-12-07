@@ -1,0 +1,28 @@
+<mxfile host="app.diagrams.net" modified="2026-05-19T00:00:00.000Z" agent="Codex" version="24.7.8">
+  <diagram id="graph-service-workflow" name="Graph Service Workflow">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="750" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="regions" value="Polygon service regions&lt;br&gt;+ connector polylines" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" vertex="1" parent="1"><mxGeometry x="70" y="70" width="210" height="80" as="geometry"/></mxCell>
+        <mxCell id="sample" value="Sample graph&lt;br&gt;area grid + connector samples&lt;br&gt;merge duplicate nodes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" vertex="1" parent="1"><mxGeometry x="345" y="65" width="230" height="90" as="geometry"/></mxCell>
+        <mxCell id="distances" value="Shortest-path matrix&lt;br&gt;MATLAB graph distances&lt;br&gt;or fallback Dijkstra" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" vertex="1" parent="1"><mxGeometry x="650" y="65" width="230" height="90" as="geometry"/></mxCell>
+        <mxCell id="demand" value="Service demand&lt;br&gt;360 selected area nodes&lt;br&gt;weight = 7" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1"><mxGeometry x="80" y="250" width="220" height="85" as="geometry"/></mxCell>
+        <mxCell id="feasible" value="Energy feasibility&lt;br&gt;outbound + service + return + reserve" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1"><mxGeometry x="375" y="250" width="250" height="85" as="geometry"/></mxCell>
+        <mxCell id="assign" value="Assign active nodes&lt;br&gt;min feasible travel-time score&lt;br&gt;unassigned if no feasible owner" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" vertex="1" parent="1"><mxGeometry x="700" y="245" width="250" height="95" as="geometry"/></mxCell>
+        <mxCell id="target" value="Medoid + service priority&lt;br&gt;keep active service node&lt;br&gt;or choose nearest weighted pending node" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" vertex="1" parent="1"><mxGeometry x="180" y="460" width="260" height="100" as="geometry"/></mxCell>
+        <mxCell id="progress" value="Service progress&lt;br&gt;credit after arrival&lt;br&gt;complete when progress >= 1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1"><mxGeometry x="535" y="460" width="240" height="95" as="geometry"/></mxCell>
+        <mxCell id="mission" value="Mission-complete return&lt;br&gt;all active robots return or charge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="840" y="460" width="220" height="85" as="geometry"/></mxCell>
+        <mxCell id="e1" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="regions" target="sample"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="sample" target="distances"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="distances" target="feasible"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="demand" target="feasible"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="feasible" target="assign"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="assign" target="target"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="target" target="progress"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="progress" target="mission"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="replan" style="endArrow=block;html=1;dashed=1;" edge="1" parent="1" source="progress" target="feasible"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
